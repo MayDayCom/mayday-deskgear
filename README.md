@@ -1,10 +1,21 @@
 # Mayday Deskgear
 
-ESP32-S3 JC3248W535 3.5인치 터치 보드용 탁상 디스플레이입니다. PXL1, PXL2, PXL3 Meridian 중에서 선택해 시계·날씨·타이머·집중 타이머·시세·유튜브 구독자 수를 표시합니다.
+ESP32-S3 JC3248W535 3.5인치 터치 보드용 탁상 디스플레이입니다. PXL1 Classic, PXL2 Fine, PXL3 Meridian, PXL4 ORBIT, PXL5 GLASS 중에서 선택해 시계·날씨·타이머·집중 타이머·시세·유튜브 구독자 수를 표시합니다.
 
 [설치 및 업데이트](https://maydaycom.github.io/mayday-deskgear/) · [Installation in English](https://maydaycom.github.io/mayday-deskgear/en/) · [버전별 다운로드](https://github.com/MayDayCom/mayday-deskgear/releases)
 
 ## 업데이트 기록 / Release history
+
+### v1.00m BETA — 2026-11-30
+
+- PXL4 ORBIT 및 PXL5 GLASS 테마 추가 — 다섯 가지 테마, 총 30개 기본 화면.
+- 고해상도 전용 숫자 폰트, 유리 곡면 및 계기판 디자인, PXL4·5 국내 주식 한글 종목명.
+- 모든 테마의 여섯 화면에 메인 설정 아이콘 추가. 길게 누르는 개별 설정은 유지.
+- ORBIT and GLASS themes, native antialiased typography, Korean domestic stock labels, and main settings access on all six faces.
+
+[v1.00m 릴리즈 / Release](https://github.com/MayDayCom/mayday-deskgear/releases/tag/v1.00m) · [전체 화면 / Display gallery](https://maydaycom.github.io/mayday-deskgear/#screens)
+
+글꼴 라이선스 / Font licenses: [Rajdhani](licenses/Rajdhani-OFL.txt), [Montserrat](licenses/Montserrat-OFL.txt).
 
 ### v1.00i BETA — 2026-11-27
 

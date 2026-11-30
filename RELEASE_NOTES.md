@@ -1,11 +1,13 @@
-## v1.00i (BETA) — 2026-11-27
+## v1.00m (BETA) — 2026-11-30
 
-- 주식·코인 조회 중 일시적인 오류가 발생해도 마지막 정상 가격과 등락률을 유지합니다.
-- 실패 시 10초 후 재시도하며, 정상 조회 시 기존 1분 갱신 주기를 유지합니다.
-- PXL1·PXL2·PXL3 공통으로 적용했습니다.
+- PXL4 ORBIT과 PXL5 GLASS 테마 추가: 5가지 테마에서 6가지 화면을 선택할 수 있습니다.
+- PXL4·5 고해상도 숫자 폰트, 계기판·유리 곡면 디자인 개선 및 국내 주식 한글 종목명 표시.
+- PXL1~5의 모든 화면에 메인 설정 아이콘을 추가했습니다. 개별 설정과 기존 기능은 유지합니다.
+- 업데이트용 일반 BIN과 최초 설치·복구용 통합 BIN을 제공합니다.
 
 ## English
 
-- Retain the last successful stock/crypto quote during temporary connection or fetch failures.
-- Retry after 10 seconds on failure and keep the one-minute interval on success.
-- Applied across PXL1, PXL2 and PXL3.
+- Added PXL4 ORBIT and PXL5 GLASS, bringing the total to five themes with six display modes each.
+- Native antialiased numeric fonts, refined instrument and glass surfaces, and Korean domestic stock names on PXL4/5.
+- Main settings gear on every face; per-mode long-press settings remain available.
+- Includes app update and factory recovery BIN files.

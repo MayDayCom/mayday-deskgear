@@ -22,6 +22,12 @@ esp-web-install-button:not(:defined){display:none}
 .gallery img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
 .gallery figcaption{font-size:13px;color:var(--muted);padding-top:6px}
 #screens h3{font-size:20px;margin:26px 0 12px}
+.theme-index{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 24px}
+.theme-index a{padding:7px 11px;border:1px solid var(--line);border-radius:6px;color:var(--teal);font-size:13px;font-weight:600;text-decoration:none;background:var(--paper)}
+.theme-index a.new-theme{background:#e5eee1;border-color:#b8cbb6}
+.theme-index a:hover{background:#dce9d8}
+.theme-intro{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 12px}
+.theme-new{display:inline-block;font-size:11px;padding:3px 7px;margin-left:8px;vertical-align:middle;background:#e1ecdb;color:#2d573f;border-radius:4px;letter-spacing:.04em}
 .more summary{cursor:pointer;color:var(--teal);font-weight:600}
 .footer-links{flex-wrap:wrap}
 .footer-hits img{display:block;width:auto;height:20px;max-width:none}
