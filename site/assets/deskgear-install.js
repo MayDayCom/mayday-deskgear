@@ -1,5 +1,5 @@
 import './installer-theme.js';
-import {installVersionDialogIntegration} from './deskgear-dialog.js?v=20261203-product-name';
+import {installVersionDialogIntegration} from './deskgear-dialog.js?v=20261203-target';
 import {initializeCounters} from './install-counter.js';
 initializeCounters();
 const base = new URL('../firmware/', import.meta.url);

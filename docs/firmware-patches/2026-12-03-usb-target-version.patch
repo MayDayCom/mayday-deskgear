@@ -1,0 +1,18 @@
+--- a/src/DeskgearUsbUpdate.h
++++ b/src/DeskgearUsbUpdate.h
+@@ -109,8 +109,13 @@
+     const auto running=FirmwareSlots::running(pxlReleaseMetadata);
+     const auto *next=esp_ota_get_next_update_partition(nullptr);
+     const bool compatible=!strcmp(line,"DGEARX_INFO?") && next && next!=running.partition;
+-    Serial.printf("MAYDAY_INFO|PRODUCT=DESKGEAR|BOARD=jc3248w535|APP=%s|FW=%s|USB_OTA=%d|RUN=%s|TARGET=%s|SIZE=%u|CHUNK=%u|AUTO_BOOT=1\n",
+-      running.version,running.build,compatible?1:0,running.partition?running.partition->label:"",next?next->label:"",next?unsigned(next->size):0,unsigned(usbFirmwareChunkSize));
++    const auto inactive = FirmwareSlots::readInactive();
++    const char *targetProduct = inactive.product == FirmwareSlots::Product::OBI ? "OBI" :
++      inactive.product == FirmwareSlots::Product::PXL ? "DESKGEAR" : "UNKNOWN";
++    const char *targetState = !inactive.bootable ? "EMPTY" :
++      inactive.product == FirmwareSlots::Product::Unknown ? "UNKNOWN" : "KNOWN";
++    Serial.printf("MAYDAY_INFO|PRODUCT=DESKGEAR|BOARD=jc3248w535|APP=%s|FW=%s|USB_OTA=%d|RUN=%s|TARGET=%s|SIZE=%u|CHUNK=%u|AUTO_BOOT=1|TARGET_STATE=%s|TARGET_PRODUCT=%s|TARGET_APP=%s|TARGET_FW=%s\n",
++      running.version,running.build,compatible?1:0,running.partition?running.partition->label:"",next?next->label:"",next?unsigned(next->size):0,unsigned(usbFirmwareChunkSize), targetState, targetProduct, inactive.version, inactive.build);
+   } else if (!strncmp(line, "DGEARX_OTA_BEGIN|", 17)) {
+     begin(line);
+   } else if (!strncmp(line, "DGEARX_OTA_DATA|", 16)) {

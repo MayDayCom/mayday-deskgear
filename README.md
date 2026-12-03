@@ -1,5 +1,15 @@
 # Mayday Deskgear
 
+## 2026-12-03 · USB 업데이트 대상 표시 / USB update target identity
+
+- 설치창에서 실제 교체 대상 파티션의 프로그램·버전과 유지되는 실행 파티션을 구분합니다.
+- 버전 비교는 교체 대상과 같은 프로그램끼리만 수행합니다. 다른 프로그램이면 삭제·교체를 명시합니다.
+- 구형 기기가 대상 정보를 보내지 않으면 실행 버전을 대신 표시하지 않고 USB 저장을 막습니다. 최초 설치로 자동 전환하지 않습니다.
+- Shows the actual inactive-slot product/version separately from the running firmware that is retained. Compares versions only for the same product and explicitly warns about replacing another product.
+- Requires the matching firmware-side TARGET_* response. Legacy responses do not substitute the running version or permit an unidentified USB overwrite.
+- Firmware source patch is archived in docs/firmware-patches/2026-12-03-usb-target-version.patch. Firmware version numbers and write destinations are unchanged.
+
+
 ESP32-S3 JC3248W535 3.5인치 터치 보드용 탁상 디스플레이입니다. PXL1 Classic, PXL2 Fine, PXL3 Meridian, PXL4 ORBIT, PXL5 GLASS 중에서 선택해 시계·날씨·타이머·집중 타이머·시세·유튜브 구독자 수를 표시합니다.
 
 [설치 및 업데이트](https://maydaycom.github.io/mayday-deskgear/) · [Installation in English](https://maydaycom.github.io/mayday-deskgear/en/) · [버전별 다운로드](https://github.com/MayDayCom/mayday-deskgear/releases)

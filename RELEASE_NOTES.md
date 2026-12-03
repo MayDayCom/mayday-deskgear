@@ -1,3 +1,13 @@
+
+## 2026-12-03 · USB 업데이트 대상 표시 / USB update target identity
+
+- 설치창에서 실제 교체 대상 파티션의 프로그램·버전과 유지되는 실행 파티션을 구분합니다.
+- 버전 비교는 교체 대상과 같은 프로그램끼리만 수행합니다. 다른 프로그램이면 삭제·교체를 명시합니다.
+- 구형 기기가 대상 정보를 보내지 않으면 실행 버전을 대신 표시하지 않고 USB 저장을 막습니다. 최초 설치로 자동 전환하지 않습니다.
+- Shows the actual inactive-slot product/version separately from the running firmware that is retained. Compares versions only for the same product and explicitly warns about replacing another product.
+- Requires the matching firmware-side TARGET_* response. Legacy responses do not substitute the running version or permit an unidentified USB overwrite.
+- Firmware source patch is archived in docs/firmware-patches/2026-12-03-usb-target-version.patch. Firmware version numbers and write destinations are unchanged.
+
 ## v1.00o (BETA) — 2026-12-03
 
 - PXL1~5 공통 밝기 10~100% 조절, 5% 단위 변경과 즉시 반영.
