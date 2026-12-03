@@ -2,6 +2,7 @@
 
 ## 2026-12-03 · USB 업데이트 대상 표시 / USB update target identity
 
+- Pages 배포는 실행·재시도별로 고유한 산출물 이름을 사용하고 메타데이터 등록을 확인해 누락·중복 오류를 방지합니다. Pages deployment uses a unique artifact per attempt and waits for its metadata.
 - 설치창에서 실제 교체 대상 파티션의 프로그램·버전과 유지되는 실행 파티션을 구분합니다.
 - 버전 비교는 교체 대상과 같은 프로그램끼리만 수행합니다. 다른 프로그램이면 삭제·교체를 명시합니다.
 - 구형 기기가 대상 정보를 보내지 않으면 실행 버전을 대신 표시하지 않고 USB 저장을 막습니다. 최초 설치로 자동 전환하지 않습니다.
