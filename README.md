@@ -6,6 +6,16 @@ ESP32-S3 JC3248W535 3.5인치 터치 보드용 탁상 디스플레이입니다. 
 
 ## 업데이트 기록 / Release history
 
+### v1.00o BETA — 2026-12-03
+
+- **밝기 조절** — PXL1~5 공통으로 10~100% 밝기 조절, 5% 단위 변경과 즉시 확인을 지원합니다. 저장한 밝기는 재부팅 후에도 유지되며 취소하면 이전 밝기로 복귀합니다.
+- **화면 설정 개선** — 스타일/밝기 탭을 추가했습니다. 기존 스타일 카드의 위 3개·아래 2개 배치를 유지하고 박스 높이와 내부 세로 정렬을 다듬었습니다.
+- **Brightness** — Shared 10–100% brightness in 5% steps with live preview, persistent saving, and cancel-to-restore behavior across PXL1–5.
+- **Display settings** — Style/Brightness tabs, with the original three-top/two-bottom style cards made shorter and their contents vertically centered. Korean/English bilingual labels.
+- 빌드 / Build `2026.12.03-1752`.
+
+[v1.00o 릴리즈 / Release](https://github.com/MayDayCom/mayday-deskgear/releases/tag/v1.00o)
+
 ### v1.00n BETA — 2026-12-03
 
 - PXL3·4·5에서 숫자 1처럼 폭이 좁은 글자로 바뀔 때 전체 숫자가 확대되는 현상 수정.

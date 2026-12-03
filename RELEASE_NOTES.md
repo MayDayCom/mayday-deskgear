@@ -1,3 +1,13 @@
+## v1.00o (BETA) — 2026-12-03
+
+- PXL1~5 공통 밝기 10~100% 조절, 5% 단위 변경과 즉시 반영.
+- 밝기 저장·취소·기본값 지원 및 재부팅 후 저장값 복원.
+- 화면 설정에 스타일/밝기 탭 추가. 기존 위 3개·아래 2개 카드 배치를 유지하면서 높이와 세로 정렬 개선.
+- 한글·영문 병기. 빌드 2026.12.03-1752.
+- Shared brightness control across PXL1–5, live preview, persistent Save, Cancel and Default.
+- Style/Brightness tabs preserve the original three-top/two-bottom cards, with reduced height and vertically centered contents.
+- Includes firmware.bin for app updates and firmware.factory.bin for initial installation/recovery.
+
 ## v1.00n (BETA) — 2026-12-03
 
 - PXL3·4·5에서 좁은 숫자 1이 나타날 때 전체 숫자가 순간 확대되는 현상 수정.
