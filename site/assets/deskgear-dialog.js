@@ -186,7 +186,7 @@ function observeVersionPanel(dialog) {
     heading.textContent = t('펌웨어 버전', 'Firmware versions');
     card.append(heading);
     for (const [label, value] of [
-      [t('설치할 버전', 'Website'), webVersion],
+      [t('설치할 버전', 'Website'), `DESKGEAR ${webVersion}`],
       [t('연결된 기기', 'Connected device'), (device ? (device.product || 'OBI')+' '+device.app : '') || t('확인할 수 없음', 'Unavailable')]
     ]) {
       const row = document.createElement('div');
