@@ -6,6 +6,14 @@ ESP32-S3 JC3248W535 3.5인치 터치 보드용 탁상 디스플레이입니다. 
 
 ## 업데이트 기록 / Release history
 
+### v1.00n BETA — 2026-12-03
+
+- PXL3·4·5에서 숫자 1처럼 폭이 좁은 글자로 바뀔 때 전체 숫자가 확대되는 현상 수정.
+- 시계·타이머·온도의 표시 폭 기준을 고정하고 PXL4 유튜브 화면보호기의 중복 폰트 선택 수정.
+- Stabilized numeric font selection in PXL3–5, including clock, countdown, weather and the PXL4 YouTube screensaver. Long prices and counts retain length-based fitting.
+
+[v1.00n 릴리즈 / Release](https://github.com/MayDayCom/mayday-deskgear/releases/tag/v1.00n)
+
 ### v1.00m BETA — 2026-11-30
 
 - PXL4 ORBIT 및 PXL5 GLASS 테마 추가 — 다섯 가지 테마, 총 30개 기본 화면.

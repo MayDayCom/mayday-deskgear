@@ -1,3 +1,10 @@
+## v1.00n (BETA) — 2026-12-03
+
+- PXL3·4·5에서 좁은 숫자 1이 나타날 때 전체 숫자가 순간 확대되는 현상 수정.
+- 시계·타이머·온도 표시 폭 기준 고정, PXL4 유튜브 화면보호기 폰트 선택 일관성 개선.
+- 업데이트용 firmware.bin과 최초 설치·복구용 firmware.factory.bin 제공.
+- Stabilized numeric sizing in PXL3–5 so narrow digits no longer enlarge the whole value. Fixed field budgets for clocks, countdowns and temperatures, and consistent PXL4 screensaver font selection. Long prices and counts retain length-based fitting.
+
 ## v1.00m (BETA) — 2026-11-30
 
 - PXL4 ORBIT과 PXL5 GLASS 테마 추가: 5가지 테마에서 6가지 화면을 선택할 수 있습니다.
