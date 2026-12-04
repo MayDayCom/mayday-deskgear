@@ -1,0 +1,35 @@
+--- a/src/DeskgearUsbUpdate.h
++++ b/src/DeskgearUsbUpdate.h
+@@ -44,9 +44,13 @@
+   return true;
+ }
+ static bool hasExpectedMetadata() {
+-  const auto info=FirmwareSlots::readInactive();
+-  return info.bootable && info.partition==target && info.product==FirmwareSlots::Product::PXL &&
+-         strcmp(info.version,uploadedApp)==0 && strcmp(info.build,uploadedBuild)==0;
++  const auto info = FirmwareSlots::readInactive();
++  char normalized[24];
++  const char *numbers = uploadedApp + (uploadedApp[1] == '.' ? 2 : 1);
++  snprintf(normalized, sizeof(normalized), "v%s", numbers);
++  return info.bootable && info.partition == target &&
++    (info.product == FirmwareSlots::Product::OBI || info.product == FirmwareSlots::Product::PXL) &&
++    strcmp(info.version, normalized) == 0 && strcmp(info.build, uploadedBuild) == 0;
+ }
+ 
+ static void begin(const char *line) {
+@@ -108,13 +112,13 @@
+   if (!strcmp(line,"DGEARX_INFO?") || !strcmp(line,"MAYDAY_INFO?")){
+     const auto running=FirmwareSlots::running(pxlReleaseMetadata);
+     const auto *next=esp_ota_get_next_update_partition(nullptr);
+-    const bool compatible=!strcmp(line,"DGEARX_INFO?") && next && next!=running.partition;
++    const bool compatible=next && next!=running.partition;
+     const auto inactive = FirmwareSlots::readInactive();
+     const char *targetProduct = inactive.product == FirmwareSlots::Product::OBI ? "OBI" :
+       inactive.product == FirmwareSlots::Product::PXL ? "DESKGEAR" : "UNKNOWN";
+     const char *targetState = !inactive.bootable ? "EMPTY" :
+       inactive.product == FirmwareSlots::Product::Unknown ? "UNKNOWN" : "KNOWN";
+-    Serial.printf("MAYDAY_INFO|PRODUCT=DESKGEAR|BOARD=jc3248w535|APP=%s|FW=%s|USB_OTA=%d|RUN=%s|TARGET=%s|SIZE=%u|CHUNK=%u|AUTO_BOOT=1|TARGET_STATE=%s|TARGET_PRODUCT=%s|TARGET_APP=%s|TARGET_FW=%s\n",
++    Serial.printf("MAYDAY_INFO|PRODUCT=DESKGEAR|BOARD=jc3248w535|APP=%s|FW=%s|USB_OTA=%d|RUN=%s|TARGET=%s|SIZE=%u|CHUNK=%u|AUTO_BOOT=1|TARGET_STATE=%s|TARGET_PRODUCT=%s|TARGET_APP=%s|TARGET_FW=%s|USB_CROSS=1\n",
+       running.version,running.build,compatible?1:0,running.partition?running.partition->label:"",next?next->label:"",next?unsigned(next->size):0,unsigned(usbFirmwareChunkSize), targetState, targetProduct, inactive.version, inactive.build);
+   } else if (!strncmp(line, "DGEARX_OTA_BEGIN|", 17)) {
+     begin(line);
