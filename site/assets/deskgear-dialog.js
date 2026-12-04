@@ -1,5 +1,5 @@
-import {probeSerialVersion} from './serial-version-probe.js?v=20261204-connect';
-import {targetIdentity, targetPanel} from './usb-target-identity.js?v=20261203-target';
+import {probeSerialVersion} from './serial-version-probe.js?v=20261204-target-fix';
+import {targetIdentity, targetPanel} from './usb-target-identity.js?v=20261204-target-fix';
 import { stageUsbFirmware } from './deskgear-transfer.js';
 import { recordFirmwareInstall } from './install-counter.js';
 
@@ -178,7 +178,7 @@ function observeVersionPanel(dialog) {
     note.textContent = panel.note;
     card.append(note);
     const release = dialog._maydayUsbRelease;
-    if (device?.usbOta && release?.appBytes && panel.identified) {
+    if (panel.canUpdate && release?.appBytes) {
       attachUsbUpdate(dialog, card, action, note, release, device, needsDecision);
       content.prepend(card);
       return;
@@ -187,7 +187,7 @@ function observeVersionPanel(dialog) {
     if (device) {
       // A readable version alone does not authorize a factory overwrite.
       action.style.setProperty('display', 'none', 'important');
-      note.textContent = !panel.identified ? panel.note : release?.appBytes
+      note.textContent = release?.appBytes
         ? t('이 기기에서는 Wi-Fi 업데이트로 Deskgear 업데이트용 BIN을 먼저 설치하세요. 실행 중인 슬롯은 유지됩니다.', 'Install the Deskgear app BIN using the device Wi-Fi updater first. Your running slot is preserved.')
         : t('일반 업데이트 파일이 아직 등록되지 않았습니다. 파일 등록 후 다시 확인해 주세요.', 'The app update file is not available yet. Check again after it is published.');
       const wifi = document.createElement('a');

@@ -1,5 +1,14 @@
 # Mayday Deskgear
 
+## 2026-12-04 · USB 업데이트 대상 정보 및 기존 기기 호환 수정
+
+- 대상 버전 미확인·메타데이터 없음은 USB 업데이트를 막는 조건에서 제외했습니다. USB OTA 지원과 서로 다른 실행/대상 슬롯, 저장 공간을 확인하면 일반 BIN 저장을 허용합니다.
+- 대상 정보가 없으면 app0/app1 위치와 기존 내용 교체 경고를 표시하고 확인 후 진행합니다. 미확인을 빈 파티션으로 단정하거나 통합 설치로 자동 전환하지 않습니다.
+- 대상 정보 조회가 포함된 실제 수정 빌드의 firmware.bin / firmware.factory.bin을 함께 배포합니다. 버전 번호는 OBI v1.11a / Deskgear v1.00o를 유지합니다.
+- Primary USB install offers factory confirmation for a silent app only after successful bounded serial cleanup. Unknown does not mean empty; a recognized USB OTA app uses the app-only path even when TARGET_* is absent.
+- The paired firmware binaries now include target-slot identity reporting. Old release assets are preserved. No hardware flashing performed.
+
+
 ## 2026-12-04 · USB 연결 대기 제한 / Bounded USB connection probe
 
 - 새 보드 최초 설치·복구 버튼을 추가했습니다. OBI처럼 실행 펌웨어 조회 없이 통합 설치로 진입하며, 기존 파티션·설정 덮어쓰기 확인은 유지합니다.
@@ -14,9 +23,9 @@
 - Pages 배포는 실행·재시도별로 고유한 산출물 이름을 사용하고 메타데이터 등록을 확인해 누락·중복 오류를 방지합니다. Pages deployment uses a unique artifact per attempt and waits for its metadata.
 - 설치창에서 실제 교체 대상 파티션의 프로그램·버전과 유지되는 실행 파티션을 구분합니다.
 - 버전 비교는 교체 대상과 같은 프로그램끼리만 수행합니다. 다른 프로그램이면 삭제·교체를 명시합니다.
-- 구형 기기가 대상 정보를 보내지 않으면 실행 버전을 대신 표시하지 않고 USB 저장을 막습니다. 최초 설치로 자동 전환하지 않습니다.
+- 구형 기기가 대상 정보를 보내지 않으면 실행 버전을 대신 표시하지 않습니다. 대상 슬롯이 확인되면 경고 후 일반 USB 저장을 허용하며, 최초 설치로 자동 전환하지 않습니다.
 - Shows the actual inactive-slot product/version separately from the running firmware that is retained. Compares versions only for the same product and explicitly warns about replacing another product.
-- Requires the matching firmware-side TARGET_* response. Legacy responses do not substitute the running version or permit an unidentified USB overwrite.
+- Requires the matching firmware-side TARGET_* response. Legacy responses never substitute the running version; supported USB OTA may proceed after warning about unknown target contents.
 - Firmware source patch is archived in docs/firmware-patches/2026-12-03-usb-target-version.patch. Firmware version numbers and write destinations are unchanged.
 
 
