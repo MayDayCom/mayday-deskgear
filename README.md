@@ -1,5 +1,12 @@
 # Mayday Deskgear
 
+## 2026-12-04 · USB 연결 대기 제한 / Bounded USB connection probe
+
+- OBI와 같은 버전 조회 코드의 쓰기·읽기·스트림 정리·포트 재연결에 각각 제한 시간을 적용했습니다.
+- USB가 응답하지 않거나 연결이 끊기면 무한 대기 대신 재연결·BOOT/RESET 안내를 표시합니다. 업데이트 대상 파티션 확인은 유지합니다.
+- Bounded writes, reads, cancellation and serial reconnection prevent indefinite version-probe waits. Existing target partition verification remains unchanged.
+- 검증: 시리얼 대기·정리 7개 및 대상 버전 9개 시뮬레이션 통과. 실물 설치 검증은 미수행. No hardware flashing performed.
+
 ## 2026-12-03 · USB 업데이트 대상 표시 / USB update target identity
 
 - Pages 배포는 실행·재시도별로 고유한 산출물 이름을 사용하고 메타데이터 등록을 확인해 누락·중복 오류를 방지합니다. Pages deployment uses a unique artifact per attempt and waits for its metadata.

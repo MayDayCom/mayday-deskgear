@@ -1,3 +1,4 @@
+import {probeSerialVersion} from './serial-version-probe.js?v=20261204-connect';
 import {targetIdentity, targetPanel} from './usb-target-identity.js?v=20261203-target';
 import { stageUsbFirmware } from './deskgear-transfer.js';
 import { recordFirmwareInstall } from './install-counter.js';
@@ -20,26 +21,9 @@ function compareVersions(left, right) {
   return a.suffix === b.suffix ? 0 : a.suffix > b.suffix ? 1 : -1;
 }
 
-// The library owns the already-open port. Release every lock, then reopen the
-// same port after the bounded query so its flashing transport has fresh streams.
+// Query the running app without allowing a silent factory image to hang the dialog.
 async function queryVersion(port) {
-  let reader, writer, timer;
-  try {
-    writer = port.writable.getWriter();
-    await writer.write(new TextEncoder().encode('DGEARX_INFO?\nMAYDAY_INFO?\nMAYDAY_VERSION?\n'));
-    writer.releaseLock();
-    writer = null;
-    reader = port.readable.getReader();
-    const decoder = new TextDecoder();
-    let buffered = '';
-    const timeout = new Promise(resolve => { timer = setTimeout(() => resolve({timedOut: true}), 15000); });
-    while (true) {
-      const next = await Promise.race([reader.read(), timeout]);
-      if (next.timedOut || next.done) return null;
-      buffered += decoder.decode(next.value, {stream: true});
-      const lines = buffered.split(/\r?\n/);
-      buffered = lines.pop() || '';
-      for (const line of lines) {
+  return probeSerialVersion(port, 'DGEARX_INFO?\nMAYDAY_INFO?\nMAYDAY_VERSION?\n', line => {
         if (line.startsWith('MAYDAY_INFO|')) {
           const info = Object.fromEntries(line.split('|').slice(1).map(part => {
             const index = part.indexOf('=');
@@ -53,19 +37,9 @@ async function queryVersion(port) {
         }
         const match = line.match(/^MAYDAY_VERSION\|APP=([^|]+)\|FW=(.+)$/);
         if (match) return {app: match[1].trim(), build: match[2].trim()};
-      }
-      if (buffered.length > 4096) buffered = buffered.slice(-4096);
-    }
-  } finally {
-    clearTimeout(timer);
-    if (reader) {
-      try { await reader.cancel(); } catch {}
-      reader.releaseLock();
-    }
-    if (writer) writer.releaseLock();
-    await port.close();
-    await port.open({baudRate: 115200, bufferSize: 8192});
-  }
+
+    return null;
+  });
 }
 
 
@@ -333,7 +307,7 @@ export async function installVersionDialogIntegration(manifestURL, release = nul
       try {
         this._maydayVersionReport = {device: await queryVersion(this.port)};
       } catch (error) {
-        this._error = t('USB 연결을 확인하지 못했습니다. 창을 닫고 다시 연결해 주세요.', 'Could not read the USB connection. Close this dialog and reconnect.');
+        this._error = t('USB 응답 또는 포트 재연결 시간이 초과되었습니다. 창을 닫고 시리얼 모니터를 종료해 주세요. 새 보드는 페이지의 최초 설치·복구로 연결하세요. 필요하면 BOOT를 누른 채 RESET을 짧게 누르고 BOOT를 놓은 뒤 다시 포트를 선택하세요.', 'USB response or reconnection timed out. Close this dialog and any serial monitor. For a new board, use First install / recovery on the page. If needed, hold BOOT, press and release RESET, release BOOT, then select the port again.');
         this._state = 'ERROR';
         this.requestUpdate();
         return;
