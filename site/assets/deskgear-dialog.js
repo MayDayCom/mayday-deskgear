@@ -153,12 +153,16 @@ function observeVersionPanel(dialog) {
     const device = dialog._maydayVersionReport.device;
     const webVersion = dialog._manifest.version;
     const panel = targetPanel(device, 'DESKGEAR', webVersion, compareVersions, t);
+    if (dialog._maydayUsbRelease?.factoryOnly) {
+      panel.rows = [[t('설치할 펌웨어', 'Firmware to install'), `DESKGEAR ${webVersion}`]];
+      panel.note = t('최초 설치·복구 모드입니다. 기기 버전 조회를 건너뛰고 통합 펌웨어를 설치합니다. 기존 파티션과 설정이 덮어써질 수 있습니다.', 'First install / recovery mode skips app version detection and installs the combined image. Existing partitions and settings may be overwritten.');
+    }
     const needsDecision = panel.needsDecision;
     const card = document.createElement('section');
     card.dataset.maydayVersionPanel = '';
     card.style.cssText = 'padding:16px;margin-bottom:18px;border:1px solid #d4d7cc;border-radius:12px;background:#f5f3ec;font:14px/1.7 system-ui,sans-serif;color:#292e2b';
     const heading = document.createElement('strong');
-    heading.textContent = t('펌웨어 버전', 'Firmware versions');
+    heading.textContent = dialog._maydayUsbRelease?.factoryOnly ? t('최초 설치·복구', 'First install / recovery') : t('펌웨어 버전', 'Firmware versions');
     card.append(heading);
     for (const [label, value] of panel.rows) {
       const row = document.createElement('div');
@@ -305,7 +309,7 @@ export async function installVersionDialogIntegration(manifestURL, release = nul
     if (!this._maydayVersionReport) {
       observeVersionPanel(this);
       try {
-        this._maydayVersionReport = {device: await queryVersion(this.port)};
+        this._maydayVersionReport = {device: this._maydayUsbRelease?.factoryOnly ? null : await queryVersion(this.port)};
       } catch (error) {
         this._error = t('USB 응답 또는 포트 재연결 시간이 초과되었습니다. 창을 닫고 시리얼 모니터를 종료해 주세요. 새 보드는 페이지의 최초 설치·복구로 연결하세요. 필요하면 BOOT를 누른 채 RESET을 짧게 누르고 BOOT를 놓은 뒤 다시 포트를 선택하세요.', 'USB response or reconnection timed out. Close this dialog and any serial monitor. For a new board, use First install / recovery on the page. If needed, hold BOOT, press and release RESET, release BOOT, then select the port again.');
         this._state = 'ERROR';

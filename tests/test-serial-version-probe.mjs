@@ -24,5 +24,20 @@ p=port({close:never}); await assert.rejects(probeSerialVersion(p,'INFO?\n',parse
 p=port({open:never}); await assert.rejects(probeSerialVersion(p,'INFO?\n',parse,limits),/OPEN_TIMEOUT/);
 p=port({open:async()=>{throw Error('Disconnected')}}); await assert.rejects(probeSerialVersion(p,'INFO?\n',parse,limits),/Disconnected/);
 
+// Exercise the real factory-only integration hook with a port that must never be queried.
+let initialized=0, queried=0;
+class Dialog {
+  async _initialize(){initialized++;}
+  _closeDialog(){}
+}
+const code=fs.readFileSync('site/assets/deskgear-dialog.js','utf8').replace(/^import .*;\r?\n/gm,'').replace('export async function installVersionDialogIntegration','async function installVersionDialogIntegration').replace("await import('https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-dialog-im156JnI.js?module');",'');
+const context=vm.createContext({document:{documentElement:{lang:'en'}},customElements:{get:()=>Dialog},URL,location:{href:'https://example.com/'},MutationObserver:class{observe(){}},console,probeSerialVersion,targetIdentity});
+vm.runInContext(code+'\nglobalThis.integrate=installVersionDialogIntegration;',context);
+const url=new URL('https://example.com/factory.json');
+await context.integrate(url,{factoryOnly:true});
+const dialog=new Dialog();
+Object.assign(dialog,{manifestPath:url.href,shadowRoot:{},addEventListener(){},requestUpdate(){},port:{get writable(){queried++;throw Error('Factory probe forbidden');}}});
+await dialog._initialize();
+assert.equal(initialized,1); assert.equal(queried,0); assert.equal(dialog._maydayVersionReport.device,null);
 
-console.log('7 serial timeout and cleanup scenarios passed');
+console.log('8 serial cleanup and factory bypass scenarios passed');

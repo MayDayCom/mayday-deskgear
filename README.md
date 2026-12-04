@@ -2,6 +2,8 @@
 
 ## 2026-12-04 · USB 연결 대기 제한 / Bounded USB connection probe
 
+- 새 보드 최초 설치·복구 버튼을 추가했습니다. OBI처럼 실행 펌웨어 조회 없이 통합 설치로 진입하며, 기존 파티션·설정 덮어쓰기 확인은 유지합니다.
+- OBI와 같은 황금색 강조, 넉넉한 버튼 여백, 모바일 전체 너비 배치와 한글·영문 안내를 적용했습니다.
 - OBI와 같은 버전 조회 코드의 쓰기·읽기·스트림 정리·포트 재연결에 각각 제한 시간을 적용했습니다.
 - USB가 응답하지 않거나 연결이 끊기면 무한 대기 대신 재연결·BOOT/RESET 안내를 표시합니다. 업데이트 대상 파티션 확인은 유지합니다.
 - Bounded writes, reads, cancellation and serial reconnection prevent indefinite version-probe waits. Existing target partition verification remains unchanged.
