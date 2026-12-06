@@ -2,6 +2,8 @@
 
 ## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
 
+- 기본 USB 업데이트에서 제품 전환을 처리하므로 별도 Wi-Fi 전환 안내와 관련 메뉴·바로가기를 한글·영문 페이지에서 제거했습니다. / Removed the redundant Wi-Fi switching section and related navigation; the main USB installer handles firmware replacement.
+
 - PC 구도를 재정리했습니다. 메뉴를 한 줄로 통합하고 제목·이미지·섹션 간격을 조정했습니다. USB 설치 조작과 업데이트 기록을 나누어 빈 왼쪽 열을 제거했으며, 세로로 긴 데스크톱 보기에서는 한 열로 표시합니다. / Rebalanced desktop typography, imagery and spacing; combined desktop navigation and separated installation controls from update history. Tall portrait desktop viewports use a single-column layout.
 
 - 첫 화면의 브라우저 높이 강제 채움을 제거했습니다. PC와 모바일 데스크톱 보기에서 화면이 세로로 길어도 과도한 빈 공간이 생기지 않습니다. / Removed viewport-height hero sizing to prevent excessive whitespace on tall desktop viewports and mobile desktop mode.
