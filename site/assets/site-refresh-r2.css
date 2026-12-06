@@ -234,3 +234,23 @@ dialog{width:min(490px,calc(100% - 32px));padding:0;border:0;border-radius:18px;
  .refresh-design .install-primary>h3{font-size:19px}
  .refresh-design .detail-grid{gap:28px}
 }
+
+/* Settings continue the theme gallery rather than appearing as a detached disclosure. */
+.refresh-design #settings{padding-top:0;background:var(--paper)}
+.refresh-design .settings-content{border-top:1px solid var(--line);padding-top:40px}
+.refresh-design .settings-heading{align-items:center;gap:24px}
+.refresh-design .settings-heading p{margin-top:12px;max-width:none}
+.refresh-design .settings-heading .btn{flex-shrink:0;font-size:13px;min-height:44px;padding:10px 18px;text-decoration:none}
+.refresh-design .settings-group+.settings-group{margin-top:36px}
+.refresh-design .settings-group>h3{font-size:18px;margin:0 0 18px;letter-spacing:-.02em}
+.refresh-design .settings-gallery{gap:24px;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.refresh-design .settings-gallery img{width:100%;aspect-ratio:1.5;object-fit:contain;border:0;border-radius:10px;background:#101c22}
+.refresh-design .settings-gallery figcaption{font-size:14px;line-height:1.6;color:var(--ink);padding-top:10px}
+@media(max-width:760px){
+ .refresh-design .settings-content{padding-top:28px}
+ .refresh-design .settings-heading{display:block}
+ .refresh-design .settings-heading .btn{margin-top:20px}
+ .refresh-design .settings-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+ .refresh-design .settings-gallery figcaption{font-size:13px}
+ .refresh-design .settings-group+.settings-group{margin-top:32px}
+}
