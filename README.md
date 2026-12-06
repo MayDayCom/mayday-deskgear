@@ -2,6 +2,8 @@
 
 ## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
 
+- 중복된 화면 선택 탭·전체 테마 반복 목록·반복 설명·구형 설정 시뮬레이션 바로가기를 제거했습니다. PXL 테마 선택으로 6개 화면을 함께 바꾸고 각 이미지는 원본 크기로 열립니다. / Removed duplicate screen tabs, repeated all-theme listings, redundant descriptions and the legacy settings simulator link. The PXL theme selector updates all six images; image links open the full-size originals.
+
 - 날짜·설정 예시를 테마 갤러리 아래에 항상 펼쳐 표시합니다. 날짜/화면보호기 3개와 설정 화면 6개를 묶어 배치하고 설정 체험 링크를 정리했습니다. / Date, screensaver and settings previews now remain expanded directly below the theme gallery, grouped into three date/screensaver views and six settings screens.
 
 - 기본 USB 업데이트에서 제품 전환을 처리하므로 별도 Wi-Fi 전환 안내와 관련 메뉴·바로가기를 한글·영문 페이지에서 제거했습니다. / Removed the redundant Wi-Fi switching section and related navigation; the main USB installer handles firmware replacement.

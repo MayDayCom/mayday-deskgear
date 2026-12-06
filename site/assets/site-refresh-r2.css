@@ -254,3 +254,8 @@ dialog{width:min(490px,calc(100% - 32px));padding:0;border:0;border-radius:18px;
  .refresh-design .settings-gallery figcaption{font-size:13px}
  .refresh-design .settings-group+.settings-group{margin-top:32px}
 }
+
+/* Gallery links enlarge the original; only the theme selector changes views. */
+.refresh-design .screen-gallery .screen-item{display:block;min-width:0;text-decoration:none}
+.refresh-design .screen-gallery .screen-item:hover{text-decoration:none}
+.refresh-design .screen-gallery .screen-item:hover .screen-title{text-decoration:underline;text-underline-offset:4px}
