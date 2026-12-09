@@ -85,6 +85,15 @@ ESP32-S3 JC3248W535 3.5인치 터치 보드용 탁상 디스플레이입니다. 
 
 ## 업데이트 기록 / Release history
 
+### v1.00p BETA — 2026-12-09
+
+- 유튜브 `@채널명` 설정 시 정상 채널도 찾지 못하던 오류 수정. 페이지 읽기 범위·채널 메타데이터·주소 이동 처리를 보완했습니다.
+- 새 구독자 수 응답 형식을 지원하고 채널 없음/시간 동기화/연결/분석 오류를 구분합니다. 새 안내는 한글·영문으로 표시합니다.
+- 사용자가 빌드·기기 업로드 후 정상 작동을 확인한 두 BIN을 배포합니다. 배포 과정에서 재빌드하지 않았습니다. 빌드 `2026.12.09-1326`.
+- Fixed @handle resolution, current subscriber display formats and distinct bilingual error reporting. User-built and device-confirmed artifacts; no release-time rebuild.
+
+[v1.00p 릴리즈 / Release](https://github.com/MayDayCom/mayday-deskgear/releases/tag/v1.00p)
+
 ### v1.00o BETA — 2026-12-03
 
 - **밝기 조절** — PXL1~5 공통으로 10~100% 밝기 조절, 5% 단위 변경과 즉시 확인을 지원합니다. 저장한 밝기는 재부팅 후에도 유지되며 취소하면 이전 밝기로 복귀합니다.
