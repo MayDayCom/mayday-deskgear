@@ -167,3 +167,10 @@ The [MAYDAY OBI project](https://maydaycom.github.io/mayday-obi/en/) provides ba
 ## 배포
 
 같은 빌드의 두 BIN을 `firmware/`에 함께 넣고 변경 내용을 `RELEASE_NOTES.md`에 기록해 main에 커밋합니다. Actions가 두 파일과 슬롯 크기를 대조하고 펌웨어에서 버전을 읽어 릴리즈와 홈페이지를 갱신합니다. 두 파일의 이름은 그대로 유지합니다. 내부 제품 식별자는 기존 OBI와의 호환을 위해 PXL을 사용합니다.
+
+
+## 홈페이지 디자인 / Website design
+
+Apple 방향의 제품·PXL 5가지 테마 중심으로 한글/영문 홈페이지를 새롭게 정리했습니다. / Refreshed the Korean and English site with an Apple-inspired product and five-theme layout.
+
+설치 기능·펌웨어·카운터·기존 안내 자료는 유지합니다. 백업 기준과 롤백 방법: [웹 변경 로그](docs/web-redesign.md). / Installation, firmware, counters and reference content are preserved. See the [website change and rollback log](docs/web-redesign.md).
