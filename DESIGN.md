@@ -1,5 +1,17 @@
 # MAYDAY website design
 
+## 2026-12-15 · Installation pages
+
+- Use Deskgear lavender #b3acff on #0b1012. The product preview uses a dotted surface and a subtle tinted glow.
+- Keep the original Korean and English headlines. Use locally served Pretendard with a system fallback. See the OFL notice alongside the font.
+- Group the section links on the left. Keep the OBI/PXL switch and language link together on the right. Below 901px put section links on the second row.
+- Preserve all installer controls, confirmation gates, download paths, counters and firmware metadata. Keep original image links as fallbacks for the zoom dialog.
+- Preview 30 combinations of five themes and six functions, with synchronized galleries and enlarged screenshots.
+
+[Verification and rollback](docs/web-20261215.md)
+
+## Historical design · 2026-12-06
+
 Approved direction: Apple-inspired product and PXL-theme presentation.
 
 Reference: https://getdesign.md/apple/design-md

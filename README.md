@@ -1,5 +1,11 @@
 # Mayday Deskgear
 
+## 2026-12-15 · 설치 페이지 개편 / Installation page refresh
+
+- 한글·영문 상단 메뉴를 왼쪽에 모으고 제품 전환 옆에 언어 선택을 배치했습니다. PXL 테마 5종과 기능 6종을 조합한 30개 화면을 첫 화면에서 비교할 수 있습니다. 테마 선택과 갤러리를 동기화하고 날짜·설정 화면 확대 보기를 추가했습니다.
+- Preview 30 combinations of five themes and six functions, with synchronized galleries and enlarged screenshots. Firmware **v1.00p BETA** and the USB installer are unchanged.
+- [변경 내역·검증·복원 / Verification and rollback](docs/web-20261215.md)
+
 ## 2026-12-06 · 홈페이지 디자인 적용 / Website redesign
 
 - 중복된 화면 선택 탭·전체 테마 반복 목록·반복 설명·구형 설정 시뮬레이션 바로가기를 제거했습니다. PXL 테마 선택으로 6개 화면을 함께 바꾸고 각 이미지는 원본 크기로 열립니다. / Removed duplicate screen tabs, repeated all-theme listings, redundant descriptions and the legacy settings simulator link. The PXL theme selector updates all six images; image links open the full-size originals.
